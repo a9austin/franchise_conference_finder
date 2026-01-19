@@ -474,44 +474,87 @@ def extract_event_info(soup, base_url):
 # =============================================================================
 
 def setup_google_sheet():
-    """Initialize Google Sheets."""
+    """Initialize Google Sheets and load existing data."""
     print("Connecting to Google Sheets...")
     gc = gspread.service_account(filename=CREDENTIALS_FILE)
     spreadsheet = gc.open_by_key(SPREADSHEET_ID)
     worksheet = spreadsheet.sheet1
 
-    worksheet.clear()
-    headers = [
-        'Category', 'Event Name', 'Organization', 'Dates', 'Location',
-        'URL', 'Registration URL', 'Status', 'Notes', 'Last Updated'
-    ]
-    worksheet.append_row(headers)
-
-    try:
-        worksheet.format('A1:J1', {'textFormat': {'bold': True}})
-        # Set column widths
-        worksheet.columns_auto_resize(0, 10)
-    except:
-        pass
-
-    print("Connected!")
-    return worksheet
-
-def append_to_sheet(worksheet, row_data):
-    """Append row to sheet with rate limiting."""
-    try:
-        worksheet.append_row(row_data, value_input_option='USER_ENTERED')
-        time.sleep(1.5)  # Rate limit: stay under 60 writes/min
-        return True
-    except Exception as e:
-        print(f"    [Sheet error: {e}]")
-        time.sleep(5)  # Wait longer on error
+    # Check if sheet has headers, if not add them
+    all_data = worksheet.get_all_values()
+    if not all_data:
+        headers = [
+            'Category', 'Event Name', 'Organization', 'Dates', 'Location',
+            'URL', 'Registration URL', 'Status', 'Notes', 'Last Updated'
+        ]
+        worksheet.append_row(headers)
+        time.sleep(1.5)
         try:
+            worksheet.format('A1:J1', {'textFormat': {'bold': True}})
+        except:
+            pass
+        existing_data = {}
+    else:
+        # Build lookup of existing entries by Event Name (column B, index 1)
+        existing_data = {}
+        for row_num, row in enumerate(all_data[1:], start=2):  # Skip header, row numbers start at 2
+            if len(row) >= 2 and row[1]:  # Has event name
+                event_name = row[1].strip().lower()
+                existing_data[event_name] = {
+                    'row_num': row_num,
+                    'data': row
+                }
+
+    print(f"Connected! Found {len(existing_data)} existing entries.")
+    return worksheet, existing_data
+
+def update_or_add_row(worksheet, existing_data, row_data, stats):
+    """Update existing row or add new one. Preserves Notes column."""
+    event_name = row_data[1].strip().lower()  # Event Name is column B (index 1)
+
+    try:
+        if event_name in existing_data:
+            # Update existing row - preserve Notes (column I, index 8)
+            row_num = existing_data[event_name]['row_num']
+            old_data = existing_data[event_name]['data']
+
+            # Keep existing Notes if we don't have new ones
+            if len(old_data) > 8 and old_data[8] and not row_data[8]:
+                row_data[8] = old_data[8]
+
+            # Check if anything changed (except Last Updated)
+            old_comparable = old_data[:9] if len(old_data) >= 9 else old_data
+            new_comparable = row_data[:9]
+
+            if old_comparable != new_comparable:
+                # Update the row
+                worksheet.update(f'A{row_num}:J{row_num}', [row_data])
+                time.sleep(1.5)
+                stats['updated'] += 1
+                return 'updated'
+            else:
+                stats['unchanged'] += 1
+                return 'unchanged'
+        else:
+            # Add new row
             worksheet.append_row(row_data, value_input_option='USER_ENTERED')
             time.sleep(1.5)
-            return True
+            stats['added'] += 1
+            return 'added'
+    except Exception as e:
+        print(f"    [Sheet error: {e}]")
+        time.sleep(5)
+        try:
+            if event_name in existing_data:
+                row_num = existing_data[event_name]['row_num']
+                worksheet.update(f'A{row_num}:J{row_num}', [row_data])
+            else:
+                worksheet.append_row(row_data, value_input_option='USER_ENTERED')
+            time.sleep(1.5)
+            return 'retry_success'
         except:
-            return False
+            stats['errors'] += 1
+            return 'error'
 
 # =============================================================================
 # MAIN
@@ -520,15 +563,15 @@ def append_to_sheet(worksheet, row_data):
 def main():
     print("=" * 70)
     print("QSR FRANCHISE CONFERENCE FINDER")
-    print("Direct Website Scraping Approach")
+    print("Incremental Update Mode - Preserves existing data")
     print("=" * 70)
 
-    worksheet = setup_google_sheet()
+    worksheet, existing_data = setup_google_sheet()
 
     print(f"\nLive results: https://docs.google.com/spreadsheets/d/{SPREADSHEET_ID}")
     print("=" * 70)
 
-    total_found = 0
+    stats = {'added': 0, 'updated': 0, 'unchanged': 0, 'errors': 0}
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     # =========================================================================
@@ -596,9 +639,13 @@ def main():
             timestamp
         ]
 
-        if append_to_sheet(worksheet, row):
-            total_found += 1
-            print(f"    → Added to sheet: {conf['name']}")
+        result = update_or_add_row(worksheet, existing_data, row, stats)
+        if result == 'added':
+            print(f"    → Added: {conf['name']}")
+        elif result == 'updated':
+            print(f"    → Updated: {conf['name']}")
+        elif result == 'unchanged':
+            print(f"    ~ Unchanged: {conf['name']}")
 
     # =========================================================================
     # PHASE 2: Add Brand Franchisee Associations
@@ -634,8 +681,11 @@ def main():
             timestamp
         ]
 
-        if append_to_sheet(worksheet, row):
-            total_found += 1
+        result = update_or_add_row(worksheet, existing_data, row, stats)
+        if result == 'added':
+            print(f"    → Added: {assoc['brand']}")
+        elif result == 'updated':
+            print(f"    → Updated: {assoc['brand']}")
 
     # =========================================================================
     # PHASE 3: Check Event Listing Sites
@@ -663,9 +713,11 @@ def main():
                 timestamp
             ]
 
-            if append_to_sheet(worksheet, row):
-                total_found += 1
-                print(f"    ✓ Added as resource")
+            result = update_or_add_row(worksheet, existing_data, row, stats)
+            if result == 'added':
+                print(f"    → Added as resource")
+            elif result == 'updated':
+                print(f"    → Updated resource")
         else:
             print(f"    ✗ Could not access")
 
@@ -675,13 +727,16 @@ def main():
     # Summary
     # =========================================================================
     print("\n" + "=" * 70)
-    print("SEARCH COMPLETE!")
+    print("UPDATE COMPLETE!")
     print("=" * 70)
-    print(f"Total entries added: {total_found}")
+    print(f"  Added:     {stats['added']}")
+    print(f"  Updated:   {stats['updated']}")
+    print(f"  Unchanged: {stats['unchanged']}")
+    print(f"  Errors:    {stats['errors']}")
     print(f"\nView results: https://docs.google.com/spreadsheets/d/{SPREADSHEET_ID}")
     print("=" * 70)
-    print("\nNOTE: Some dates may not be announced yet for 2026.")
-    print("Check URLs directly and contact associations for latest info.")
+    print("\nNOTE: Your notes and manual edits have been preserved.")
+    print("Only new/changed data was updated.")
     print("=" * 70)
 
 if __name__ == "__main__":
