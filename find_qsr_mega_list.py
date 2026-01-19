@@ -35,7 +35,7 @@ HEADERS = {
 # =============================================================================
 
 KNOWN_CONFERENCES = [
-    # IFA - International Franchise Association
+    # IFA - International Franchise Association (Major industry event worth keeping)
     {
         "name": "IFA Annual Convention",
         "org": "International Franchise Association",
@@ -47,7 +47,7 @@ KNOWN_CONFERENCES = [
         "typical_date": "February",
         "typical_location": "Las Vegas, NV"
     },
-    # Multi-Unit Franchising Conference
+    # Multi-Unit Franchising Conference (Key for multi-unit operators)
     {
         "name": "Multi-Unit Franchising Conference (MUFC)",
         "org": "Franchise Update Media",
@@ -59,96 +59,7 @@ KNOWN_CONFERENCES = [
         "typical_date": "March/April",
         "typical_location": "Las Vegas, NV"
     },
-    # Franchise Expos
-    {
-        "name": "International Franchise Expo (IFE)",
-        "org": "MFV Expositions",
-        "urls": [
-            "https://www.ifeinfo.com/",
-            "https://www.franchiseexpo.com/",
-        ],
-        "category": "Expo",
-        "typical_date": "May/June",
-        "typical_location": "New York, NY"
-    },
-    {
-        "name": "Franchise Expo South",
-        "org": "MFV Expositions",
-        "urls": [
-            "https://www.franchiseexposouth.com/",
-        ],
-        "category": "Expo",
-        "typical_date": "January/February",
-        "typical_location": "Houston, TX"
-    },
-    {
-        "name": "Franchise Expo West",
-        "org": "MFV Expositions",
-        "urls": [
-            "https://www.franchiseexpowest.com/",
-        ],
-        "category": "Expo",
-        "typical_date": "November",
-        "typical_location": "Phoenix, AZ"
-    },
-    # Restaurant Industry Events
-    {
-        "name": "National Restaurant Association Show",
-        "org": "National Restaurant Association",
-        "urls": [
-            "https://www.nationalrestaurantshow.com/",
-            "https://restaurant.org/events/",
-        ],
-        "category": "Industry - Restaurant",
-        "typical_date": "May",
-        "typical_location": "Chicago, IL"
-    },
-    {
-        "name": "MUFSO (Multi-Unit Foodservice Operators)",
-        "org": "Nation's Restaurant News",
-        "urls": [
-            "https://www.mufso.com/",
-            "https://www.nrn.com/mufso",
-        ],
-        "category": "Industry - Restaurant",
-        "typical_date": "October",
-        "typical_location": "Various"
-    },
-    {
-        "name": "Restaurant Leadership Conference",
-        "org": "TDn2K",
-        "urls": [
-            "https://www.restaurantleadershipconference.com/",
-            "https://www.tdn2k.com/events",
-        ],
-        "category": "Industry - Restaurant",
-        "typical_date": "March/April",
-        "typical_location": "Various"
-    },
-    # QSR/Fast Casual Events
-    {
-        "name": "Fast Casual Executive Summit",
-        "org": "Networld Media Group",
-        "urls": [
-            "https://www.fastcasual.com/events/",
-            "https://www.fastcasualexecutivesummit.com/",
-        ],
-        "category": "Industry - QSR",
-        "typical_date": "October",
-        "typical_location": "Various"
-    },
-    # Franchise Trade Publications
-    {
-        "name": "Franchise Times Events",
-        "org": "Franchise Times",
-        "urls": [
-            "https://www.franchisetimes.com/events/",
-        ],
-        "category": "Industry",
-        "typical_date": "Various",
-        "typical_location": "Various"
-    },
-    # Coalition Events
+    # Coalition Events (Franchisee-focused)
     {
         "name": "Coalition of Franchisee Associations (CFA)",
         "org": "CFA",
@@ -167,33 +78,296 @@ KNOWN_CONFERENCES = [
 # =============================================================================
 
 BRAND_ASSOCIATIONS = [
+    # === BURGER CHAINS ===
     # McDonald's
     {"brand": "McDonald's", "association": "National Franchisee Leadership Alliance (NFLA)",
-     "urls": ["https://www.nfrn.org/", "https://www.mcdonaldsowners.com/"], "category": "Brand - McDonald's"},
-
-    # Dunkin'
-    {"brand": "Dunkin'", "association": "DDIFO (Dunkin' Donuts Independent Franchise Owners)",
-     "urls": ["https://www.ddifo.org/"], "category": "Brand - Dunkin'"},
-
-    # Subway
-    {"brand": "Subway", "association": "North American Association of Subway Franchisees (NAASF)",
-     "urls": ["https://www.naasf.org/"], "category": "Brand - Subway"},
+     "urls": ["https://www.nfla.org/", "https://www.mcdonaldsowners.com/"], "category": "Brand - McDonald's"},
 
     # Burger King
     {"brand": "Burger King", "association": "National Franchisee Association (NFA)",
      "urls": ["https://www.nfa.biz/"], "category": "Brand - Burger King"},
 
-    # Taco Bell
-    {"brand": "Taco Bell", "association": "Taco Bell Franchise Management Advisory Council",
-     "urls": [], "category": "Brand - Taco Bell"},
-
     # Wendy's
-    {"brand": "Wendy's", "association": "Wendy's Franchisee Association",
-     "urls": [], "category": "Brand - Wendy's"},
+    {"brand": "Wendy's", "association": "Wendy's Franchisee Association (WFA)",
+     "urls": ["https://wendysfranchisees.com/"], "category": "Brand - Wendy's"},
 
-    # KFC/Pizza Hut/Yum
-    {"brand": "KFC/Pizza Hut", "association": "Association of KFC Franchisees (AKFC)",
-     "urls": [], "category": "Brand - KFC"},
+    # Sonic Drive-In
+    {"brand": "Sonic Drive-In", "association": "Sonic Franchisee Association",
+     "urls": ["https://www.sonicfranchisees.com/"], "category": "Brand - Sonic"},
+
+    # Jack in the Box
+    {"brand": "Jack in the Box", "association": "Jack in the Box National Franchisee Association",
+     "urls": ["https://www.jibnfa.com/"], "category": "Brand - Jack in the Box"},
+
+    # Hardee's/Carl's Jr.
+    {"brand": "Hardee's/Carl's Jr.", "association": "CKE Franchisee Association",
+     "urls": [], "category": "Brand - Hardee's/Carl's Jr."},
+
+    # Checkers/Rally's
+    {"brand": "Checkers/Rally's", "association": "Checkers & Rally's Franchise Association",
+     "urls": [], "category": "Brand - Checkers/Rally's"},
+
+    # Culver's
+    {"brand": "Culver's", "association": "Culver's Franchisee Association",
+     "urls": [], "category": "Brand - Culver's"},
+
+    # Whataburger
+    {"brand": "Whataburger", "association": "Whataburger Franchisee Council",
+     "urls": [], "category": "Brand - Whataburger"},
+
+    # Five Guys
+    {"brand": "Five Guys", "association": "Five Guys Franchisee Association",
+     "urls": [], "category": "Brand - Five Guys"},
+
+    # Shake Shack
+    {"brand": "Shake Shack", "association": "Shake Shack Licensed Partners",
+     "urls": [], "category": "Brand - Shake Shack"},
+
+    # Steak 'n Shake
+    {"brand": "Steak 'n Shake", "association": "Steak 'n Shake Franchise Partners",
+     "urls": [], "category": "Brand - Steak 'n Shake"},
+
+    # === CHICKEN CHAINS ===
+    # KFC
+    {"brand": "KFC", "association": "Association of Kentucky Fried Chicken Franchisees (AKFCF)",
+     "urls": ["https://www.akfcf.com/"], "category": "Brand - KFC"},
+
+    # Popeyes
+    {"brand": "Popeyes", "association": "Popeyes Franchisee Association",
+     "urls": [], "category": "Brand - Popeyes"},
+
+    # Chick-fil-A
+    {"brand": "Chick-fil-A", "association": "Texas Operators Association (TXOA)",
+     "urls": ["https://www.txoa.org/"], "category": "Brand - Chick-fil-A"},
+
+    # Wingstop
+    {"brand": "Wingstop", "association": "Wingstop Franchisee Association",
+     "urls": [], "category": "Brand - Wingstop"},
+
+    # Zaxby's
+    {"brand": "Zaxby's", "association": "Zaxby's Franchisee Council",
+     "urls": [], "category": "Brand - Zaxby's"},
+
+    # Raising Cane's
+    {"brand": "Raising Cane's", "association": "Raising Cane's Operator Association",
+     "urls": [], "category": "Brand - Raising Cane's"},
+
+    # Church's Chicken
+    {"brand": "Church's Chicken", "association": "Church's Chicken Franchisee Association",
+     "urls": [], "category": "Brand - Church's Chicken"},
+
+    # Bojangles
+    {"brand": "Bojangles", "association": "Bojangles Franchisee Association",
+     "urls": [], "category": "Brand - Bojangles"},
+
+    # Buffalo Wild Wings
+    {"brand": "Buffalo Wild Wings", "association": "BWW Franchisee Association",
+     "urls": [], "category": "Brand - Buffalo Wild Wings"},
+
+    # === MEXICAN/TEX-MEX ===
+    # Taco Bell
+    {"brand": "Taco Bell", "association": "FRANMAC - Taco Bell Franchise Management Advisory Council",
+     "urls": ["https://www.franmac.com/"], "category": "Brand - Taco Bell"},
+
+    # Del Taco
+    {"brand": "Del Taco", "association": "Del Taco Franchisee Association",
+     "urls": [], "category": "Brand - Del Taco"},
+
+    # Qdoba
+    {"brand": "Qdoba", "association": "Qdoba Franchisee Association",
+     "urls": [], "category": "Brand - Qdoba"},
+
+    # Moe's Southwest Grill
+    {"brand": "Moe's Southwest Grill", "association": "Moe's Franchisee Association",
+     "urls": [], "category": "Brand - Moe's"},
+
+    # === PIZZA ===
+    # Domino's
+    {"brand": "Domino's", "association": "Domino's Franchisee Association (DFA)",
+     "urls": ["https://www.dominosdfa.com/"], "category": "Brand - Domino's"},
+
+    # Pizza Hut
+    {"brand": "Pizza Hut", "association": "International Pizza Hut Franchise Holders Association (IPHFHA)",
+     "urls": ["https://www.iphfha.com/"], "category": "Brand - Pizza Hut"},
+
+    # Papa John's
+    {"brand": "Papa John's", "association": "Papa John's Franchise Association",
+     "urls": [], "category": "Brand - Papa John's"},
+
+    # Little Caesars
+    {"brand": "Little Caesars", "association": "Independent Organization of Little Caesar Franchisees (IOLCF)",
+     "urls": ["https://www.iolcf.com/"], "category": "Brand - Little Caesars"},
+
+    # === SANDWICH/SUB ===
+    # Subway
+    {"brand": "Subway", "association": "North American Association of Subway Franchisees (NAASF)",
+     "urls": ["https://www.naasf.org/"], "category": "Brand - Subway"},
+
+    # Jimmy John's
+    {"brand": "Jimmy John's", "association": "Jimmy John's Franchise Owners Association",
+     "urls": [], "category": "Brand - Jimmy John's"},
+
+    # Jersey Mike's
+    {"brand": "Jersey Mike's", "association": "Jersey Mike's Franchisee Association",
+     "urls": [], "category": "Brand - Jersey Mike's"},
+
+    # Firehouse Subs
+    {"brand": "Firehouse Subs", "association": "Firehouse Subs Franchisee Association",
+     "urls": [], "category": "Brand - Firehouse Subs"},
+
+    # Arby's
+    {"brand": "Arby's", "association": "Arby's Franchisee Association (AFA)",
+     "urls": ["https://www.arbysfranchisee.com/"], "category": "Brand - Arby's"},
+
+    # Quiznos
+    {"brand": "Quiznos", "association": "Quiznos Franchisee Association",
+     "urls": [], "category": "Brand - Quiznos"},
+
+    # Potbelly
+    {"brand": "Potbelly", "association": "Potbelly Franchisee Council",
+     "urls": [], "category": "Brand - Potbelly"},
+
+    # Which Wich
+    {"brand": "Which Wich", "association": "Which Wich Franchisee Association",
+     "urls": [], "category": "Brand - Which Wich"},
+
+    # === COFFEE/DONUTS/BREAKFAST ===
+    # Dunkin'
+    {"brand": "Dunkin'", "association": "DDIFO (Dunkin' Donuts Independent Franchise Owners)",
+     "urls": ["https://www.ddifo.org/"], "category": "Brand - Dunkin'"},
+
+    # Tim Hortons
+    {"brand": "Tim Hortons", "association": "Tim Hortons Franchisee Association",
+     "urls": [], "category": "Brand - Tim Hortons"},
+
+    # Krispy Kreme
+    {"brand": "Krispy Kreme", "association": "Krispy Kreme Franchisee Council",
+     "urls": [], "category": "Brand - Krispy Kreme"},
+
+    # Baskin-Robbins
+    {"brand": "Baskin-Robbins", "association": "Baskin-Robbins Franchisee Association",
+     "urls": [], "category": "Brand - Baskin-Robbins"},
+
+    # Scooter's Coffee
+    {"brand": "Scooter's Coffee", "association": "Scooter's Coffee Franchisee Association",
+     "urls": [], "category": "Brand - Scooter's Coffee"},
+
+    # === SMOOTHIES/JUICE ===
+    # Smoothie King
+    {"brand": "Smoothie King", "association": "Smoothie King Franchisee Association",
+     "urls": [], "category": "Brand - Smoothie King"},
+
+    # Tropical Smoothie Cafe
+    {"brand": "Tropical Smoothie Cafe", "association": "Tropical Smoothie Franchisee Association",
+     "urls": [], "category": "Brand - Tropical Smoothie"},
+
+    # Jamba
+    {"brand": "Jamba", "association": "Jamba Franchisee Association",
+     "urls": [], "category": "Brand - Jamba"},
+
+    # === FAST CASUAL ===
+    # Panera Bread
+    {"brand": "Panera Bread", "association": "Panera Bread Franchisee Association",
+     "urls": [], "category": "Brand - Panera"},
+
+    # Chipotle
+    {"brand": "Chipotle", "association": "Chipotle (Company-Owned)",
+     "urls": [], "category": "Brand - Chipotle"},
+
+    # Panda Express
+    {"brand": "Panda Express", "association": "Panda Restaurant Group",
+     "urls": [], "category": "Brand - Panda Express"},
+
+    # McAlister's Deli
+    {"brand": "McAlister's Deli", "association": "McAlister's Franchisee Association",
+     "urls": [], "category": "Brand - McAlister's"},
+
+    # Noodles & Company
+    {"brand": "Noodles & Company", "association": "Noodles & Company Franchise Council",
+     "urls": [], "category": "Brand - Noodles & Company"},
+
+    # Waba Grill
+    {"brand": "Waba Grill", "association": "Waba Grill Franchisee Association",
+     "urls": [], "category": "Brand - Waba Grill"},
+
+    # === CASUAL DINING ===
+    # Applebee's
+    {"brand": "Applebee's", "association": "Applebee's Franchisee Association (AFA)",
+     "urls": [], "category": "Brand - Applebee's"},
+
+    # Chili's
+    {"brand": "Chili's", "association": "Chili's Franchise Partners",
+     "urls": [], "category": "Brand - Chili's"},
+
+    # IHOP
+    {"brand": "IHOP", "association": "Blue Roof Franchisee Association (BRFA)",
+     "urls": ["https://brfa.net/"], "category": "Brand - IHOP"},
+
+    # Denny's
+    {"brand": "Denny's", "association": "Denny's Franchisee Association (DFA)",
+     "urls": ["https://www.dennysfranchiseassociation.com/"], "category": "Brand - Denny's"},
+
+    # Golden Corral
+    {"brand": "Golden Corral", "association": "Golden Corral Franchisee Association",
+     "urls": [], "category": "Brand - Golden Corral"},
+
+    # Cracker Barrel
+    {"brand": "Cracker Barrel", "association": "Cracker Barrel Franchise Partners",
+     "urls": [], "category": "Brand - Cracker Barrel"},
+
+    # TGI Friday's
+    {"brand": "TGI Friday's", "association": "TGI Friday's Franchise Association",
+     "urls": [], "category": "Brand - TGI Friday's"},
+
+    # Outback Steakhouse
+    {"brand": "Outback Steakhouse", "association": "Bloomin' Brands Franchisee Council",
+     "urls": [], "category": "Brand - Outback"},
+
+    # Red Robin
+    {"brand": "Red Robin", "association": "Red Robin Franchisee Association",
+     "urls": [], "category": "Brand - Red Robin"},
+
+    # === ICE CREAM/DESSERT ===
+    # Dairy Queen
+    {"brand": "Dairy Queen", "association": "Dairy Queen Operators Association (DQOA/DQOC)",
+     "urls": ["https://www.dqoa-dqoc.com/"], "category": "Brand - Dairy Queen"},
+
+    # Cold Stone Creamery
+    {"brand": "Cold Stone Creamery", "association": "Cold Stone Franchisee Association",
+     "urls": [], "category": "Brand - Cold Stone"},
+
+    # Rita's Italian Ice
+    {"brand": "Rita's Italian Ice", "association": "Rita's Franchisee Advisory Council",
+     "urls": [], "category": "Brand - Rita's"},
+
+    # Häagen-Dazs
+    {"brand": "Häagen-Dazs", "association": "Häagen-Dazs Shops Franchisee Association",
+     "urls": [], "category": "Brand - Häagen-Dazs"},
+
+    # Insomnia Cookies
+    {"brand": "Insomnia Cookies", "association": "Insomnia Cookies Franchise Council",
+     "urls": [], "category": "Brand - Insomnia Cookies"},
+
+    # Crumbl Cookies
+    {"brand": "Crumbl Cookies", "association": "Crumbl Franchisee Association",
+     "urls": [], "category": "Brand - Crumbl"},
+
+    # === CONVENIENCE/SNACK ===
+    # 7-Eleven
+    {"brand": "7-Eleven", "association": "National Coalition of Associations of 7-Eleven Franchisees (NCASEF)",
+     "urls": ["https://www.ncasef.com/"], "category": "Brand - 7-Eleven"},
+
+    # Auntie Anne's
+    {"brand": "Auntie Anne's", "association": "Auntie Anne's Franchisee Association",
+     "urls": [], "category": "Brand - Auntie Anne's"},
+
+    # Cinnabon
+    {"brand": "Cinnabon", "association": "Cinnabon Franchisee Association",
+     "urls": [], "category": "Brand - Cinnabon"},
+
+    # Wetzel's Pretzels
+    {"brand": "Wetzel's Pretzels", "association": "Wetzel's Pretzels Franchise Council",
+     "urls": [], "category": "Brand - Wetzel's Pretzels"},
 ]
 
 # =============================================================================
@@ -324,15 +498,17 @@ def setup_google_sheet():
     return worksheet
 
 def append_to_sheet(worksheet, row_data):
-    """Append row to sheet."""
+    """Append row to sheet with rate limiting."""
     try:
         worksheet.append_row(row_data, value_input_option='USER_ENTERED')
+        time.sleep(1.5)  # Rate limit: stay under 60 writes/min
         return True
     except Exception as e:
         print(f"    [Sheet error: {e}]")
-        time.sleep(2)
+        time.sleep(5)  # Wait longer on error
         try:
             worksheet.append_row(row_data, value_input_option='USER_ENTERED')
+            time.sleep(1.5)
             return True
         except:
             return False
